@@ -54,6 +54,17 @@ class TestHarmonizerLexicon(unittest.TestCase):
         self.assertIn("seat:", brief)
         self.assertIn("!= ", brief)
 
+    def test_brief_terse_is_compact_and_covers_all_terms(self) -> None:
+        data = lx.load_lexicon()
+        full = lx.render_brief(data)
+        terse = lx.render_brief_terse(data)
+        self.assertLess(len(terse.encode("utf-8")), 2800)
+        self.assertLess(len(terse), len(full) // 3)
+        self.assertIn("BOOT:", terse)
+        for entry in data["terms"]:
+            self.assertIn(f"  {entry['id']}: ", terse)
+        self.assertEqual(lx.main(["brief", "--terse"]), 0)
+
     def test_validator_rejects_alias_collision_and_private_leaks(self) -> None:
         data = copy.deepcopy(lx.load_lexicon())
         # Inject alias collision

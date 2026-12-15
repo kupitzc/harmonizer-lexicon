@@ -6,9 +6,10 @@ Multi-seat AI workflows break when operational words turn into fuzzy prose (`aud
 
 ## Inbound Seat Scale-Up (30-Second Boot)
 
-Feed any fresh AI thread, CLI agent, or human collaborator the compact boot card before starting project work:
+Feed any fresh AI thread, CLI agent, or human collaborator the ultra-compact (~2 KB) cold-boot card before starting project work (or omit `--terse` for full anti-definitions):
 
 ```sh
+python -B tools/lexicon.py brief --terse
 python -B tools/lexicon.py brief
 ```
 

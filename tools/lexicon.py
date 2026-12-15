@@ -176,6 +176,30 @@ def render_markdown(data: dict[str, Any]) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def _terse_clause(text: str, max_len: int = 76) -> str:
+    """Return the first compact clause of a definition, cleanly capped to max_len."""
+    clean = " ".join(text.strip().split())
+    if len(clean) <= max_len:
+        return clean
+    first = re.split(r"(?<=[.;])\s+", clean, maxsplit=1)[0]
+    if len(first) <= max_len:
+        return first
+    trimmed = clean[: max_len - 3].rsplit(" ", 1)[0].rstrip(",;:")
+    return (trimmed or clean[: max_len - 3]) + "..."
+
+
+def render_brief_terse(data: dict[str, Any]) -> str:
+    """Ultra-compact (~2 KB) cold-boot lexicon card (1 line per term)."""
+    lines = [
+        f"HARMONIZER LEXICON v{data['version']} (TERSE BOOT CARD)",
+        "BOOT: pickup --packet -> start -> [freeze] -> verify -> [thaw] -> stop",
+    ]
+    for entry in data["terms"]:
+        lines.append(f"  {entry['id']}: {_terse_clause(entry['definition'])}")
+    lines.append("Use 'lexicon.py lookup <term>' or 'lexicon.py brief' for full anti-definitions.")
+    return "\n".join(lines) + "\n"
+
+
 def render_brief(data: dict[str, Any]) -> str:
     lines = [
         f"HARMONIZER LEXICON v{data['version']} — INBOUND SEAT SCALE-UP CARD",
@@ -207,7 +231,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="Path to lexicon.json")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("brief", help="Print the dense inbound seat scale-up card")
+    p_brief = sub.add_parser("brief", help="Print the dense inbound seat scale-up card")
+    p_brief.add_argument(
+        "--terse",
+        action="store_true",
+        help="Print ultra-compact (~2 KB) 1-line-per-term cold-boot card",
+    )
 
     p_lookup = sub.add_parser("lookup", help="Look up one term by id, display name, or alias")
     p_lookup.add_argument("query", help="Term id, name, or alias (e.g. kappa, delta, seat, freeze)")
@@ -224,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
     data = json.loads(raw)
 
     if args.cmd == "brief":
-        sys.stdout.write(render_brief(data))
+        sys.stdout.write(render_brief_terse(data) if args.terse else render_brief(data))
         return 0
 
     if args.cmd == "lookup":
