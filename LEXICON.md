@@ -44,6 +44,7 @@ Every word below names a load-bearing coordination boundary, artifact, or verifi
 | **1-Page Visualizer** (`viz`, `one_page_visualizer`) | A single-page, print-calibrated schematic and section legend (`blog/viz/<slug>.html`) derived strictly from a live `T3` working paper, pinning source revision hash and explicit unreviewed AI-derivative disclosure. | Visual-first AI art detached from equations, or a substitute for reading/auditing the full `T3` paper. |
 | **Dual-Usable** (`dual-usable`, `dual_usable_compression`) | An artifact engineered to be simultaneously clean and legible to human readers and structured/verifiable by machines with minimal redundancy and explicit boundary contracts. | Prose-only docs that silently rot out of sync with code, or opaque machine blobs no human can audit. |
 | **Contradoxy** (`observer_paradox`) | The observer-side paradox created by drawing a real operational distinction and then treating that label so literally that reality is forced to pick one side even when no available observable differs. | A formal logical contradiction inside a mathematical proof. |
+| **Human-Prompt + LLM-Projection** (`c3_sop`, `prompt_bridge`) | The forward operating procedure for Column 3 working papers: lead with the verbatim, unedited human prompt text labeled full human, add an explicit authorship bridge, then present the LLM-enhanced formal projection integrated onto existing Matrix nodes with scope boundaries. | Blending unattributed AI prose into human text or faking exact-text human read counts (`H1`) on unread LLM projections. |
 
 ## Actors, Roles & Modes
 
@@ -231,3 +232,10 @@ How living multi-resolution knowledge artifacts are addressed, compressed, and v
 - **Not this:** A formal logical contradiction inside a mathematical proof.
 - **Enforced by:** Operational-state framing (R38) and explicit differentiating-test requirements across audits and working papers.
 - **Aliases:** `observer_paradox`
+
+### `human_prompt_bridge` — Human-Prompt + LLM-Projection
+- **Definition:** The forward operating procedure for Column 3 working papers: lead with the verbatim, unedited human prompt text labeled full human, add an explicit authorship bridge, then present the LLM-enhanced formal projection integrated onto existing Matrix nodes with scope boundaries.
+- **Why:** Preserves exact human voice and intent without dilution while keeping LLM formalization, cross-node synthesis, and review/read counts cleanly separated and auditable.
+- **Not this:** Blending unattributed AI prose into human text or faking exact-text human read counts (`H1`) on unread LLM projections.
+- **Enforced by:** Matrix `rows/README.md` C3 SOP; `R25` version-bound approval rules; `HZP-0002`.
+- **Aliases:** `c3_sop`, `prompt_bridge`

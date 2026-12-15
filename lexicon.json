@@ -277,6 +277,16 @@
       "why": "Keeps theoretical and engineering debates anchored to concrete differentiating experiments instead of arguing over labels.",
       "not_this": "A formal logical contradiction inside a mathematical proof.",
       "enforced_by": "Operational-state framing (R38) and explicit differentiating-test requirements across audits and working papers."
+    },
+    {
+      "id": "human_prompt_bridge",
+      "term": "Human-Prompt + LLM-Projection",
+      "aliases": ["c3_sop", "prompt_bridge"],
+      "group": "matrix",
+      "definition": "The forward operating procedure for Column 3 working papers: lead with the verbatim, unedited human prompt text labeled full human, add an explicit authorship bridge, then present the LLM-enhanced formal projection integrated onto existing Matrix nodes with scope boundaries.",
+      "why": "Preserves exact human voice and intent without dilution while keeping LLM formalization, cross-node synthesis, and review/read counts cleanly separated and auditable.",
+      "not_this": "Blending unattributed AI prose into human text or faking exact-text human read counts (`H1`) on unread LLM projections.",
+      "enforced_by": "Matrix `rows/README.md` C3 SOP; `R25` version-bound approval rules; `HZP-0002`."
     }
   ]
 }
