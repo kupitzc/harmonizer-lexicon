@@ -1,0 +1,282 @@
+{
+  "schema_version": "harmonizer.lexicon.v1",
+  "name": "Harmonizer Semantic Lexicon",
+  "version": "0.1.0",
+  "description": "Tight operational definitions for Harmonizer Protocol and Human AI Cockpit. Built so inbound AI seats and human collaborators share one exact vocabulary without drift.",
+  "scale_up": {
+    "purpose": "Every word below names a load-bearing coordination boundary, artifact, or verification rule. Using them loosely causes silent clobbering, self-grading, or stale handoffs.",
+    "boot_sequence": [
+      "Read this lexicon brief so operational nouns (seat, delta, kappa, flag, freeze, audit, receipt) carry exact meaning.",
+      "Read the project START_HERE.md (or workspace entry guide) for local scope, rules, and privacy boundaries.",
+      "Run `seat_flag.py pickup --seat <seat> --repo <id> --brief` (or full `pickup` on catchup) to inspect the live delta, peer runs, and active freezes.",
+      "Locate canonical files with `where.py find <query>` before poking directories manually.",
+      "Before editing or running substantial work, open a tracked run with `seat_flag.py start --seat <seat> --repo <id> --task \"...\" --mode <mode> --role <role> --json` and acquire `matrix_freeze.py freeze` for shared writes.",
+      "Execute within authorized scope and verify with real project commands (tests, linters, schema/link checks) to produce a concrete receipt.",
+      "Release freezes (`matrix_freeze.py thaw`) and close your run (`seat_flag.py stop --run-id <id> --knows \"...\" --last-action \"...\" --next \"...\"`) leaving a clean forward_node for the next seat."
+    ]
+  },
+  "groups": [
+    {
+      "id": "actors",
+      "title": "Actors, Roles & Modes",
+      "summary": "Who is acting, what boundary binds them in this run, and how much coordination overhead applies."
+    },
+    {
+      "id": "coordination",
+      "title": "State, Handoffs & Concurrency",
+      "summary": "How live state moves cleanly between threads and models without clobbering or context bloat."
+    },
+    {
+      "id": "verification",
+      "title": "Evidence, Audits & Boundaries",
+      "summary": "How claims are challenged, checked, and fenced against self-grading or silent inflation."
+    },
+    {
+      "id": "matrix",
+      "title": "Matrix & Dual-Usable Artifacts",
+      "summary": "How living multi-resolution knowledge artifacts are addressed, compressed, and visually summarized."
+    }
+  ],
+  "terms": [
+    {
+      "id": "human_lead",
+      "term": "Human Lead",
+      "aliases": ["human", "owner"],
+      "group": "actors",
+      "definition": "The accountable human who sets objectives, resolves material disagreements, and holds sole final clearance for external, public-facing, published, or commercial actions.",
+      "why": "Prevents AI seats from self-authorizing irreversible external releases or averaging away genuine value trade-offs.",
+      "not_this": "An optional reviewer or one peer vote inside an AI majority.",
+      "enforced_by": "Harmonizer clearance invariant; `cross_invoke.py --authorized-by`; human sign-off rules."
+    },
+    {
+      "id": "seat",
+      "term": "Seat",
+      "aliases": ["executor", "worker_seat"],
+      "group": "actors",
+      "definition": "One distinct model thread, CLI agent, or operator identity participating in a shared workspace under its own checkpoint record.",
+      "why": "Gives every parallel or cross-model actor clear provenance, non-overlapping flags, and attributable edits.",
+      "not_this": "A permanent rank or a synonym for a vendor company; multiple parallel threads from one model use versioned seat IDs.",
+      "enforced_by": "`seat_flag.py --seat`; `hzm check --seat`; `cross_invoke.py` seat registry."
+    },
+    {
+      "id": "role",
+      "term": "Role",
+      "aliases": ["builder", "auditor", "third_man", "orchestrator", "watchman"],
+      "group": "actors",
+      "definition": "The bounded function a seat holds for one specific run: builder (implements and tests), auditor (challenges from a fresh context), third_man (blind reads or isolated slices), orchestrator (delegates), or watchman (monitors drift).",
+      "why": "Separates authoring from independent verification so no seat grades its own edits or repairs.",
+      "not_this": "A permanent job title; roles rotate across rounds, and authoring any edit disqualifies that seat from auditing that revision.",
+      "enforced_by": "`seat_flag.py start --role`; `campaign.py` non-self-clearance checks."
+    },
+    {
+      "id": "cross_family",
+      "term": "Cross-Family",
+      "aliases": ["cross-family", "independent_family"],
+      "group": "actors",
+      "definition": "Independent review performed by a different model family than the author or repairer (for example, GPT/Codex auditing Gemini or Claude) rather than another thread of the same model.",
+      "why": "Reduces correlated blind spots, shared-prior sycophancy, and rubber-stamping across identical weights.",
+      "not_this": "Opening a fresh tab of the same model and calling it independent clearance.",
+      "enforced_by": "`seat_flag.py pickup` family warnings; `cross_invoke.py` `_effective_model_family` gate."
+    },
+    {
+      "id": "mode",
+      "term": "Mode",
+      "aliases": ["gsd", "do-it-right", "beast", "operating_mode"],
+      "group": "actors",
+      "definition": "One of three explicit coordination levels: `gsd` (fast_solo, default for routine reversible work), `do-it-right` (audit_prep, automatic in any auditing context), and `beast` (campaign_multi_agent for concurrent multi-seat ownership).",
+      "why": "Matches coordination ceremony to real stakes and concurrency instead of forcing heavyweight process on trivial tasks or skipping rigor on audits.",
+      "not_this": "Permission to skip start/stop knowledge flags, bypass freezes on shared writes, or skip human clearance.",
+      "enforced_by": "`seat_flag.py start --mode`; `harmonizer` Operating Modes rules."
+    },
+    {
+      "id": "delta",
+      "term": "Delta",
+      "aliases": ["project_delta", "commit_delta"],
+      "group": "coordination",
+      "definition": "The verified set of changes (Git commits, checked file states, resolved findings, and new open threads) accumulated since a seat's last checkpoint.",
+      "why": "Lets any returning or inbound seat catch up in seconds from concrete diffs instead of re-reading entire repositories or chat logs.",
+      "not_this": "A verbose diary, full history summary, or unverified claim of what probably changed.",
+      "enforced_by": "`seat_flag.py pickup`; `.hzm/PROJECT_DELTA.md`."
+    },
+    {
+      "id": "kappa",
+      "term": "Kappa",
+      "aliases": ["kappas", "audit_kappa"],
+      "group": "coordination",
+      "definition": "An obvious, concrete forward-facing plan directly entailed by an audit, drift check, or verification finding — scoped clearly enough to execute or triage immediately.",
+      "why": "Turns audit receipts and drift diagnostics into high-leverage execution queues instead of letting verified fixes rot in outbox folders.",
+      "not_this": "Speculative brainstorming, vague wishlist items, or ungrounded feature ideas.",
+      "enforced_by": "Audit receipts, drift checkers (`sync_workspace_tools.py --check`, `edition_check.py`), and `forward_node` handoffs."
+    },
+    {
+      "id": "flag",
+      "term": "Knowledge Flag",
+      "aliases": ["seat_flag", "checkpoint"],
+      "group": "coordination",
+      "definition": "A per-seat machine-readable checkpoint (`pickup` -> `start` -> `stop` or read-only `plant`) recording the exact `repo_head`, `run_id`, `mode`, `role`, verified state (`knows_up_to`), and next step (`forward_node`).",
+      "why": "Prevents seats from acting on stale context and lets peers see active runs, blocked threads, and exact checked commits across private and public repos.",
+      "not_this": "A write lock, push authorization, or a file ever committed inside a public repository (public flags live only in the private Zone).",
+      "enforced_by": "`seat_flag.py`; HZP-0004."
+    },
+    {
+      "id": "forward_node",
+      "term": "Forward Node",
+      "aliases": ["next_node", "next_step"],
+      "group": "coordination",
+      "definition": "The structured next-step pointer (`--next`, `--next-depth`, `--next-breadth`) attached to a stopped flag naming the exact next action, drill-down commands/done criteria, and affected coordinates or paths.",
+      "why": "Lets the next inbound executor start at full speed on the exact right file and command without burning context rediscovering the handoff.",
+      "not_this": "A long prose summary or an open-ended TODO list without concrete done criteria.",
+      "enforced_by": "`seat_flag.py stop --next --next-depth --next-breadth`; `seat_flag.py pickup --task`."
+    },
+    {
+      "id": "freeze",
+      "term": "Freeze (Lease)",
+      "aliases": ["lease", "matrix_freeze", "reservation"],
+      "group": "coordination",
+      "definition": "A time-bounded cooperative write reservation over a file (`FILE:...`), matrix coordinate (`R#·T#`), or shared target (`SINGLETON:<name>`) acquired before editing and thawed immediately after verification.",
+      "why": "Stops concurrent local seats from colliding on shared pages, generated catalogs, or public site builds.",
+      "not_this": "A remote GitHub branch lock or a permanent claim; expired or abandoned leases require explicit check before takeover.",
+      "enforced_by": "`matrix_freeze.py freeze|check|thaw|status` (exit code 4 on conflict); HZP-0003."
+    },
+    {
+      "id": "zone",
+      "term": "The Zone",
+      "aliases": ["audit_lane", "handoff_zone"],
+      "group": "coordination",
+      "definition": "The private, local-only handoff boundary (`audit_lane/`) holding mission locks, cross-seat audit packets, outbox patches, public-repo seat flags, and board state outside every public Git history.",
+      "why": "Keeps multi-agent coordination metadata, draft patches, and private review trails strictly separated from public repositories.",
+      "not_this": "A tracked public repo, a long-term archive for settled clutter, or a substitute for pushing verified code to Git.",
+      "enforced_by": "`audit_lane.py`; `repo_guard.py`; `.gitignore` and `pyproject.toml` exclusion rules."
+    },
+    {
+      "id": "inbound_scale_up",
+      "term": "Inbound Scale-Up",
+      "aliases": ["scale_up", "seat_boot", "onboarding"],
+      "group": "coordination",
+      "definition": "The minimal deterministic boot sequence bringing a fresh thread or executor from zero context to verified execution: lexicon brief -> START_HERE -> pickup -> where -> start/freeze -> execute & verify -> thaw/stop.",
+      "why": "Makes spinning up a new thread, model, or collaborator fast, repeatable, and drift-free without pasting raw chat history.",
+      "not_this": "Long unstructured prompting or letting a fresh thread edit shared files before checking HEAD and peer flags.",
+      "enforced_by": "`lexicon.py brief`; `START_HERE.md`; `WORKSPACE.md`; `hzm-new-seat.json`."
+    },
+    {
+      "id": "audit",
+      "term": "Audit",
+      "aliases": ["adversarial_audit", "independent_review"],
+      "group": "verification",
+      "definition": "An adversarial check by an eligible separate seat verifying claims against actual code, data, math, primary sources, and live replays, returning a calibrated verdict (`APPROVE`, `APPROVE WITH FIXES`, or `BLOCK`) with severity-ranked findings.",
+      "why": "Catches real bugs, overclaims, leakage, and silent drift before release; any auditing context automatically upgrades mode to `do-it-right`.",
+      "not_this": "Polite sign-off, tone-polishing, or a self-review by the seat that authored or repaired the revision.",
+      "enforced_by": "`scientific-audit`; `check_review.py`; `cross_invoke.py --mode read-only`."
+    },
+    {
+      "id": "receipt",
+      "term": "Receipt",
+      "aliases": ["verification_receipt", "proof_receipt"],
+      "group": "verification",
+      "definition": "A concrete, reproducible verification record naming exact commit or file hashes, commands executed, observed pass/fail outputs, and explicit unchecked scope.",
+      "why": "Replaces vague confidence ('looks good', 'all fixed') with checkable evidence any other seat or human can replay.",
+      "not_this": "An unrun test claim, a passing build treated as semantic proof, or a summary omitting what was not tested.",
+      "enforced_by": "`guarded_run.py`; `reproducible-handoff`; `seat_flag.py stop --checks`."
+    },
+    {
+      "id": "blind_first_read",
+      "term": "Blind First Read",
+      "aliases": ["blind_read", "blind_audit"],
+      "group": "verification",
+      "definition": "Recording a reviewing seat's independent critique of an artifact before exposing it to any prior seat's verdict or findings.",
+      "why": "Eliminates anchoring bias so independent auditors surface distinct failure modes instead of echoing the first reviewer.",
+      "not_this": "Summarizing or rubber-stamping an earlier audit report.",
+      "enforced_by": "Harmonizer Section 4; `check_review.py` prior-verdict disclosure fields."
+    },
+    {
+      "id": "claim_closure",
+      "term": "Claim Closure",
+      "aliases": ["source_bounded_derivation", "politely_rule"],
+      "group": "verification",
+      "definition": "The strict rule that any derivative artifact (summary, bridge, visualizer, or social card) may carry only claims, numbers, and citations grounded in its pinned source revision and must state its unreviewed derivative status rather than inheriting source approval.",
+      "why": "Stops compression or formatting passes from silently inventing claims, dropping qualifiers, or laundering human approval onto AI-generated derivatives.",
+      "not_this": "Creative extrapolation, unpinned paraphrasing, or copying an author's voice without explicit request.",
+      "enforced_by": "HZP-0002 (`HZP-0002-source-bounded-derivation.md`); `build_visualizers.py --check`."
+    },
+    {
+      "id": "guard",
+      "term": "Guard",
+      "aliases": ["fail_closed_guard", "repo_guard"],
+      "group": "verification",
+      "definition": "A deterministic, machine-checked precondition or postcondition (`exit_code`, schema rule, IP-boundary scan, hash pin, or regex check) that fails closed before an unsafe, leaked, or drifted state propagates.",
+      "why": "Enforces invariants mechanically instead of hoping prompts or human attention catch every regression.",
+      "not_this": "A soft reminder in prose or a bypassed git hook (`--no-verify`).",
+      "enforced_by": "`guarded_run.py`; `repo_guard.py`; `hzm check`; `.git/hooks/pre-push`."
+    },
+    {
+      "id": "abstraction_trial",
+      "term": "Abstraction Trial",
+      "aliases": ["abstraction_interaction", "sealed_prediction"],
+      "group": "verification",
+      "definition": "A compact alignment check for resolving conceptual corrections: state the intended relation, the nearest plausible misunderstanding, one concrete differentiating case, and (in blind rounds) a sealed SHA-256 prediction scored separately on verdict, explanation, and external test.",
+      "why": "Distinguishes genuine structural understanding from fluent conversational nodding when working out hard ideas.",
+      "not_this": "Saying 'got it!' without naming a concrete case where competing readings split.",
+      "enforced_by": "`check_abstraction.py` (`seal` and `score`); Harmonizer Abstraction Interaction."
+    },
+    {
+      "id": "matrix",
+      "term": "The Matrix",
+      "aliases": ["take_matrix", "knowledge_matrix"],
+      "group": "matrix",
+      "definition": "A living topics-by-resolutions grid where each row (`R#`) is one subject and each column (`T1`-`T4`) is a coupled resolution of the same underlying inquiry.",
+      "why": "Couples rapid public orientation to deep formal working papers and literature bridges so detail scales on demand without drifting apart.",
+      "not_this": "A ranked priority list (row numbers carry no ranking) or a loose blog of disconnected essays.",
+      "enforced_by": "`matrix.py`; `edition_check.py`; `tools/check_matrix.py`; `MATRIX_COORDINATES.md`."
+    },
+    {
+      "id": "coordinate",
+      "term": "Coordinate",
+      "aliases": ["coord", "matrix_coord"],
+      "group": "matrix",
+      "definition": "The address `R#·T#` (such as `R38·T3`) identifying one specific topic-tier cell, tied to its exact normalized source revision hash and separate human (`H#`) and model (`L#`) approval counts.",
+      "why": "Gives humans and AI seats an unambiguous shorthand pointer for freezes, reviews, approvals, and cross-references.",
+      "not_this": "A static proof stamp; any material edit produces a new revision hash and resets current counts.",
+      "enforced_by": "`matrix.py locate`; `approvals.py`; `MATRIX_COORDINATES.md`."
+    },
+    {
+      "id": "tier",
+      "term": "Tier",
+      "aliases": ["t1", "t2", "t3", "t4", "c3"],
+      "group": "matrix",
+      "definition": "One coupled reading resolution in the Matrix: `T1` Quick Take (minutes), `T2` Long Take (full narrative or dossier), `T3` / `C3` Working Paper (formal methods, proofs, citations, Zenodo DOI), and `T4` Source Trail (neutral literature bridge, outside approval counts).",
+      "why": "Matches reading depth to attention budget while keeping every summary traceable to a falsifiable working paper.",
+      "not_this": "Independent versions allowed to silently diverge in core claims.",
+      "enforced_by": "`edition_article.py`; `edition_check.py`; `doi-register.html`."
+    },
+    {
+      "id": "visualizer",
+      "term": "1-Page Visualizer",
+      "aliases": ["viz", "one_page_visualizer"],
+      "group": "matrix",
+      "definition": "A single-page, print-calibrated schematic and section legend (`blog/viz/<slug>.html`) derived strictly from a live `T3` working paper, pinning source revision hash and explicit unreviewed AI-derivative disclosure.",
+      "why": "Lets a reader grasp a paper's mechanism, primitives, and falsification fence in seconds without decorative clipart or invented claims.",
+      "not_this": "Visual-first AI art detached from equations, or a substitute for reading/auditing the full `T3` paper.",
+      "enforced_by": "`build_visualizers.py --check` (anchor, XML SVG, provenance, and source-revision staleness checks)."
+    },
+    {
+      "id": "dual_usable",
+      "term": "Dual-Usable",
+      "aliases": ["dual-usable", "dual_usable_compression"],
+      "group": "matrix",
+      "definition": "An artifact engineered to be simultaneously clean and legible to human readers and structured/verifiable by machines with minimal redundancy and explicit boundary contracts.",
+      "why": "Eliminates translation drift between human docs and executable checks (for example, `lexicon.json` rendering and validating `LEXICON.md`).",
+      "not_this": "Prose-only docs that silently rot out of sync with code, or opaque machine blobs no human can audit.",
+      "enforced_by": "Single-source-of-truth generators paired with `--check` parity tests (`lexicon.py check`, `edition_check.py`)."
+    },
+    {
+      "id": "contradoxy",
+      "term": "Contradoxy",
+      "aliases": ["observer_paradox"],
+      "group": "matrix",
+      "definition": "The observer-side paradox created by drawing a real operational distinction and then treating that label so literally that reality is forced to pick one side even when no available observable differs.",
+      "why": "Keeps theoretical and engineering debates anchored to concrete differentiating experiments instead of arguing over labels.",
+      "not_this": "A formal logical contradiction inside a mathematical proof.",
+      "enforced_by": "Operational-state framing (R38) and explicit differentiating-test requirements across audits and working papers."
+    }
+  ]
+}
